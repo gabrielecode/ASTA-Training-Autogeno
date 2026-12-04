@@ -27,7 +27,7 @@ export const SITITICINO_URL = 'https://sititicino.ch/?ref=asta';
 export const LOGO_SRC = '/assets/aistudio/logo_asta_trainig_5603fac5.jpeg';
 export const HERO_LOGO_SRC = '/assets/aistudio/hero_logo_transparent.png';
 export const RELAX_IMAGE_SRC =
-  '/assets/aistudio/Woman_relaxing_on_therapy_chaise_3faef438_ae1d5a2b.jpg';
+  '/assets/aistudio/donna_palmi_verso_basso_b4611d98.jpg';
 
 export async function loadLocale(lang: Lang): Promise<LocaleContent> {
   switch (lang) {
