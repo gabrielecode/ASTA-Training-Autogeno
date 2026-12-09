@@ -33,7 +33,7 @@ export const DE_CONTENT: LocaleContent = {
   taTitleLine2: 'lernen Sie, Ruhe zu finden, ganz selbstständig.',
   taSubtitle:
     'Eine wissenschaftlich fundierte Methode der Selbstentspannung für das Wohlbefinden von Körper und Geist.',
-  aboutHeading: 'ASTA: Über uns',
+  aboutHeading: 'Über uns',
   aboutText:
     'Der Schweizerische Verein für Autogenes Training (ASTA) wurde 2026 mit Sitz in Lugano als gemeinnütziger Verein gegründet. Er vereint die Fachpersonen des Autogenen Trainings mit dem Ziel, dessen fachgerechte Anwendung zu fördern und wissenschaftlich fundierte Informationen zu verbreiten.',
   goalsHeading: 'Unsere Ziele',

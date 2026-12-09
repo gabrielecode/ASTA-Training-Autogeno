@@ -33,7 +33,7 @@ export const FR_CONTENT: LocaleContent = {
   taTitleLine2: 'apprenez à retrouver le calme, par vous-même.',
   taSubtitle:
     'Une méthode d’autodétente scientifiquement fondée, pour le bien-être du corps et de l’esprit.',
-  aboutHeading: 'ASTA : qui sommes-nous',
+  aboutHeading: 'Qui sommes-nous',
   aboutText:
     'L’Association Suisse de Training Autogène (ASTA) est née en 2026, avec siège à Lugano, en tant qu’association à but non lucratif. Elle réunit les professionnels du Training Autogène dans le but d’en promouvoir l’application correcte et de diffuser des informations scientifiquement fondées.',
   goalsHeading: 'Nos objectifs',

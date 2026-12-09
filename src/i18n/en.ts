@@ -33,7 +33,7 @@ export const EN_CONTENT: LocaleContent = {
   taTitleLine2: 'learn to find calm, on your own.',
   taSubtitle:
     'A scientifically grounded method of self-relaxation, for the wellbeing of mind and body.',
-  aboutHeading: 'ASTA: about us',
+  aboutHeading: 'About us',
   aboutText:
     'The Swiss Autogenic Training Association (ASTA) was founded in 2026 in Lugano as a non-profit association. It brings together Autogenic Training professionals with the aim of promoting its proper application and sharing scientifically grounded information.',
   goalsHeading: 'Our aims',
