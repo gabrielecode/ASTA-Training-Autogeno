@@ -17,6 +17,7 @@ interface MobileDrawerProps {
   open: boolean;
   onClose: () => void;
   links: readonly NavItem[];
+  logoHref?: string;
   logoAlt: string;
   navAriaLabel: string;
   closeLabel: string;
@@ -31,6 +32,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   open,
   onClose,
   links,
+  logoHref = '#top',
   logoAlt,
   navAriaLabel,
   closeLabel,
@@ -73,7 +75,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
       <aside className="relative z-10 w-[84vw] max-w-sm h-full bg-[#FCFBF7] shadow-2xl border-l border-[rgba(36,56,43,0.14)] flex flex-col justify-between animate-drawerIn overscroll-contain">
         <div className="flex items-center justify-between px-5 h-[76px] border-b border-[rgba(36,56,43,0.14)] shrink-0">
           <a
-            href="#top"
+            href={logoHref}
             onClick={onClose}
             aria-label={logoAlt}
             className="inline-flex items-center gap-2.5 font-serif font-bold text-[22px] tracking-[0.04em] text-[#24382B] no-underline whitespace-nowrap"

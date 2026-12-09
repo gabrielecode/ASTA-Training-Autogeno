@@ -26,6 +26,8 @@ import { LanguageSelector } from './components/LanguageSelector';
 import { Paragraphs } from './components/Paragraphs';
 import { CookieBanner } from './components/CookieBanner';
 import { LegalModal, type LegalDocType } from './components/LegalModal';
+import { StatutoPage } from './components/StatutoPage';
+import { STATUTO } from './i18n/statuto';
 import {
   readConsent,
   saveConsent,
@@ -57,6 +59,16 @@ export default function App() {
   const [consent, setConsent] = useState<CookieConsentRecord | null>(() => readConsent());
   const [bannerOpen, setBannerOpen] = useState<boolean>(() => readConsent() === null);
   const [legalModal, setLegalModal] = useState<LegalDocType | null>(null);
+  const isStatuto = window.location.pathname === '/statuto';
+  const rawNavLinks = [
+    ...content.navLinks,
+    { href: '/statuto', label: STATUTO[lang].navLabel },
+  ];
+  const navLinks = isStatuto
+    ? rawNavLinks.map((link) =>
+        link.href.startsWith('#') ? { ...link, href: `/${link.href}` } : link
+      )
+    : rawNavLinks;
 
   const handleSelectConsent = (choice: CookieConsentChoice) => {
     const saved = saveConsent(choice);
@@ -96,7 +108,9 @@ export default function App() {
       const shareImageUrl = `${window.location.origin}${RELAX_IMAGE_SRC}`;
 
       document.documentElement.lang = loc.htmlLang;
-      document.title = loc.metaTitle;
+      if (!isStatuto) {
+        document.title = loc.metaTitle;
+      }
 
       let canonical = document.querySelector('link[rel="canonical"]');
       if (!canonical) {
@@ -193,7 +207,7 @@ export default function App() {
       <header className="sticky top-0 z-20 bg-[#F6F3EA]/95 backdrop-blur-[10px] border-b border-[rgba(36,56,43,0.14)]">
         <div className="w-[min(1180px,calc(100%-24px))] sm:w-[min(1180px,calc(100%-32px))] mx-auto flex items-center justify-between gap-3 sm:gap-4 h-[64px] sm:h-[76px]">
           <a
-            href="#top"
+            href={isStatuto ? '/' : '#top'}
             aria-label={content.orgName}
             className="inline-flex items-center gap-2 sm:gap-2.5 no-underline text-[#24382B] shrink-0 whitespace-nowrap"
           >
@@ -211,7 +225,7 @@ export default function App() {
             aria-label={content.navAriaLabel}
             className="hidden lg:flex items-center gap-6 font-medium text-[15px]"
           >
-            {content.navLinks.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -254,7 +268,8 @@ export default function App() {
       <MobileDrawer
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
-        links={content.navLinks}
+        links={navLinks}
+        logoHref={isStatuto ? '/' : '#top'}
         logoAlt={content.logoAlt}
         navAriaLabel={content.mobileNavAriaLabel}
         closeLabel={content.mobileMenuCloseLabel}
@@ -266,7 +281,11 @@ export default function App() {
       />
 
       <main id="top" className="flex-1 w-full">
-        {/* 2. HERO ASSOCIAZIONE (ASTA) */}
+        {isStatuto ? (
+          <StatutoPage lang={lang} />
+        ) : (
+          <>
+            {/* 2. HERO ASSOCIAZIONE (ASTA) */}
         <section
           aria-labelledby="hero-title"
           className="w-full bg-[#FCFBF7] border-b border-[rgba(36,56,43,0.10)] flex flex-col items-center"
@@ -658,6 +677,8 @@ export default function App() {
             </div>
           </section>
         </div>
+          </>
+        )}
       </main>
 
       {/* FOOTER */}
