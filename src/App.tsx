@@ -59,7 +59,7 @@ export default function App() {
   const [consent, setConsent] = useState<CookieConsentRecord | null>(() => readConsent());
   const [bannerOpen, setBannerOpen] = useState<boolean>(() => readConsent() === null);
   const [legalModal, setLegalModal] = useState<LegalDocType | null>(null);
-  const isStatuto = window.location.pathname === '/statuto';
+  const isStatuto = window.location.pathname.replace(/\/+$/, '') === '/statuto';
   const rawNavLinks = [
     ...content.navLinks,
     { href: '/statuto', label: STATUTO[lang].navLabel },
@@ -138,7 +138,11 @@ export default function App() {
         document.head.appendChild(link);
       });
 
-      upsertMeta('name', 'description', loc.metaDescription);
+      const metaDescription = isStatuto
+        ? `${STATUTO[lang].notice} ${STATUTO[lang].orgTitle}`
+        : loc.metaDescription;
+
+      upsertMeta('name', 'description', metaDescription);
 
       // OpenGraph
       upsertMeta('property', 'og:type', 'website');
@@ -146,7 +150,7 @@ export default function App() {
       upsertMeta('property', 'og:locale', ogLocaleValue);
       upsertMeta('property', 'og:url', shareUrl);
       upsertMeta('property', 'og:title', loc.metaTitle);
-      upsertMeta('property', 'og:description', loc.metaDescription);
+      upsertMeta('property', 'og:description', metaDescription);
       upsertMeta('property', 'og:image', shareImageUrl);
       upsertMeta('property', 'og:image:alt', loc.imageAlt);
 
