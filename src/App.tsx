@@ -5,6 +5,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Menu, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   CONTACT_EMAIL,
   MAILTO_HREF,
@@ -766,6 +767,8 @@ export default function App() {
         onSwitchDoc={(next) => setLegalModal(next)}
         onOpenCookieSettings={() => setBannerOpen(true)}
       />
+
+      <Analytics />
     </div>
   );
 }
