@@ -136,5 +136,8 @@ export interface LocaleContent {
   faqItems: readonly FaqItem[];
   contactHeading: string;
   emailLabel: string;
+  joinEmailSubject: string;
+  supportEmailSubject: string;
+  partnerCtaLabel: string;
   legal: LegalContent;
 }

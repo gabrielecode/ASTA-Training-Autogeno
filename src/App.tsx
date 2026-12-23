@@ -171,7 +171,7 @@ export default function App() {
       // Twitter Card
       upsertMeta('name', 'twitter:card', 'summary_large_image');
       upsertMeta('name', 'twitter:title', loc.metaTitle);
-      upsertMeta('name', 'twitter:description', loc.metaDescription);
+      upsertMeta('name', 'twitter:description', metaDescription);
       upsertMeta('name', 'twitter:image', shareImageUrl);
       upsertMeta('name', 'twitter:image:alt', loc.imageAlt);
 
@@ -204,7 +204,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [lang]);
+  }, [lang, isStatuto]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F3EA] text-[#23302A]">
@@ -379,7 +379,7 @@ export default function App() {
               </div>
               <div className="mt-6 sm:mt-7 flex justify-center">
                 <a
-                  href={`${MAILTO_HREF}?subject=${encodeURIComponent('Richiesta Informazioni Adesione ASTA')}`}
+                  href={`${MAILTO_HREF}?subject=${encodeURIComponent(content.joinEmailSubject)}`}
                   className="w-full max-w-[320px] sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-full font-semibold text-[15px] no-underline bg-[#3E5B47] text-white hover:bg-[#24382B] transition-colors whitespace-nowrap shrink-0"
                 >
                   {content.ctaContact}
@@ -412,7 +412,7 @@ export default function App() {
               </div>
               <div className="mt-6 sm:mt-7 flex justify-center">
                 <a
-                  href={`${MAILTO_HREF}?subject=${encodeURIComponent('Richiesta Informazioni Sostegno ASTA')}`}
+                  href={`${MAILTO_HREF}?subject=${encodeURIComponent(content.supportEmailSubject)}`}
                   className="w-full max-w-[320px] sm:w-auto inline-flex items-center justify-center min-h-[48px] px-7 rounded-full font-semibold text-[15px] no-underline bg-[#3E5B47] text-white hover:bg-[#24382B] transition-colors whitespace-nowrap shrink-0"
                 >
                   {content.ctaContact}
@@ -635,7 +635,7 @@ export default function App() {
             >
               {content.faqHeading}
             </h2>
-            <FaqAccordion items={content.faqItems} />
+            <FaqAccordion items={content.faqItems} emailNote={content.faqEmailNote} />
           </section>
 
           {/* 15. CONTATTI */}
@@ -713,7 +713,7 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-full font-semibold text-[13px] no-underline border border-[#3E5B47]/45 text-[#24382B] bg-[#FCFBF7]/80 hover:bg-[#3E5B47] hover:text-white hover:border-[#3E5B47] transition-colors text-center shrink-0 max-w-full"
               >
-                <span>Vuoi un sito come questo? Contattaci – Connect &amp; Create</span>
+                <span>{content.partnerCtaLabel}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>

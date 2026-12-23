@@ -154,6 +154,9 @@ export const EN_CONTENT: LocaleContent = {
   ],
   contactHeading: 'Contact',
   emailLabel: 'Email',
+  joinEmailSubject: 'Information request: joining ASTA',
+  supportEmailSubject: 'Information request: supporting ASTA',
+  partnerCtaLabel: 'Want a website like this? Contact us – Connect & Create',
   legal: {
     privacyLabel: 'Privacy Policy',
     cookiesLabel: 'Cookie Policy',

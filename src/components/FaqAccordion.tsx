@@ -9,16 +9,17 @@ import { Paragraphs } from './Paragraphs';
 
 interface FaqAccordionProps {
   items: readonly FaqItem[];
+  emailNote: string;
 }
 
-export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items }) => {
+export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, emailNote }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   if (items.length === 0) {
     return (
       <div className="mt-6 mx-auto max-w-[640px] rounded-2xl bg-[#F6F3EA] border border-[rgba(36,56,43,0.14)] px-6 py-5 text-[#23302A]">
         <p className="text-[17px]">
-          Vedi e-mail:{' '}
+          {emailNote}{' '}
           <a
             href={MAILTO_HREF}
             className="font-semibold text-[#24382B] underline underline-offset-4 hover:text-[#3E5B47] transition-colors"

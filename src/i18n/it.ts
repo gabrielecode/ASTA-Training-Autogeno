@@ -153,6 +153,9 @@ export const IT_CONTENT: LocaleContent = {
   ],
   contactHeading: 'Contatti',
   emailLabel: 'E-mail',
+  joinEmailSubject: 'Richiesta Informazioni Adesione ASTA',
+  supportEmailSubject: 'Richiesta Informazioni Sostegno ASTA',
+  partnerCtaLabel: 'Vuoi un sito come questo? Contattaci – Connect & Create',
   legal: {
     privacyLabel: 'Privacy Policy',
     cookiesLabel: 'Cookie Policy',
